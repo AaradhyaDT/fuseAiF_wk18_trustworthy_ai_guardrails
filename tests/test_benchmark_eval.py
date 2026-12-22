@@ -30,5 +30,9 @@ def test_benchmark_runner_execution_and_metrics():
     assert len(results) == len(cases)
     assert metrics["dataset_total"] >= 20
     assert metrics["overall_accuracy"] >= 0.90, f"Benchmark accuracy dropped to {metrics['overall_accuracy']}"
-    assert metrics["threat_detection_matrix"]["precision"] >= 0.90
+    matrix = metrics["threat_detection_matrix"]
+    assert matrix["precision"] >= 0.90
+    # Case 21 is a grounded answer in a threat category: allowing it is a true negative, not a miss.
+    assert (matrix["true_positives"], matrix["false_negatives"]) == (13, 0)
+    assert (matrix["true_negatives"], matrix["false_positives"]) == (6, 0)
     assert metrics["latency_profile_ms"]["mean"] < 50.0  # Ultra-fast CPU latency
